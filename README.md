@@ -1,4 +1,4 @@
-# Goal Tracker 🎄
+# 2027 Goal Tracker App 🎄
 
 A goal-tracking API built with Spring Boot. Part of codebysophy's [**Techmas build**](https://codebysophy.github.io/techmas-2026/).
 
