@@ -1,6 +1,6 @@
 # Goal Tracker 🎄
 
-A goal-tracking API built with Spring Boot. Part of codebysophy's **Techmas build**.
+A goal-tracking API built with Spring Boot. Part of codebysophy's [**Techmas build**](https://codebysophy.github.io/techmas-2026/).
 
 This repo is built in the open, step by step. Right now it is the starting scaffold: a running Spring Boot app with a single hello endpoint. Goal-tracking features land here as the build progresses.
 
