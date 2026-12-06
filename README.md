@@ -54,3 +54,7 @@ src/main/java/com/techmas/goal_tracker/
 src/main/resources/
 └── application.yaml              # app configuration
 ```
+
+## License
+
+Released under the [Universal Permissive License (UPL), Version 1.0](LICENSE.txt).
