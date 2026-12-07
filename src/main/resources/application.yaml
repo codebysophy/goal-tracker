@@ -1,3 +1,6 @@
 spring:
   application:
     name: goal-tracker
+logging:
+  level:
+    web: debug
