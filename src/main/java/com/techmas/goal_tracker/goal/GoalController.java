@@ -1,6 +1,7 @@
 package com.techmas.goal_tracker.goal;
 
 import com.techmas.goal_tracker.checkin.CheckInRepository;
+import com.techmas.goal_tracker.milestone.MilestoneRepository;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +16,7 @@ import java.util.List;
 //   GET    /api/goals        → list them
 //   GET    /api/goals/{id}   → one goal (404 if it doesn't exist)
 //   POST   /api/goals        → create one (201 + where to find it)
-//   DELETE /api/goals/{id}   → delete one and its check-ins (204)
+//   DELETE /api/goals/{id}   → delete one, with its check-ins and milestones (204)
 @RestController
 @RequestMapping("/api/goals")
 public class GoalController {
@@ -23,12 +24,14 @@ public class GoalController {
     // The Map and the AtomicLong are gone. The two repositories replace them.
     private final GoalRepository goals;
     private final CheckInRepository checkIns;
+    private final MilestoneRepository milestones;
 
     // We never write "new GoalRepository()". Spring creates the repositories
     // and passes them in here when it creates this controller.
-    public GoalController(GoalRepository goals, CheckInRepository checkIns) {
+    public GoalController(GoalRepository goals, CheckInRepository checkIns, MilestoneRepository milestones) {
         this.goals = goals;
         this.checkIns = checkIns;
+        this.milestones = milestones;
     }
 
     // GET /api/goals → every goal, oldest first. The database does the sorting now.
@@ -54,15 +57,16 @@ public class GoalController {
         return ResponseEntity.created(URI.create("/api/goals/" + goal.getId())).body(goal);
     }
 
-    // DELETE /api/goals/1 → delete the goal AND its check-ins. Status 204, or 404.
-    // @Transactional: the two deletes below count as one action.
-    // Either both happen, or neither does.
+    // DELETE /api/goals/1 → delete the goal AND its check-ins and milestones. Status 204, or 404.
+    // @Transactional: the three deletes below count as one action.
+    // Either all of them happen, or none does.
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Transactional
     public void delete(@PathVariable Long id) {
         Goal goal = get(id);            // reuses the method above, 404 included
         checkIns.deleteByGoal(goal);    // first the check-ins that point at the goal
+        milestones.deleteByGoal(goal);  // and the milestones that point at it
         goals.delete(goal);             // then the goal itself
     }
 
