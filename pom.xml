@@ -69,6 +69,24 @@
 			<artifactId>oraclepki</artifactId>
 			<scope>runtime</scope>
 		</dependency>
+		<!-- Spring AI for OCI Generative AI -->
+		<dependency>
+			<groupId>com.oracle.spring.ai</groupId>
+			<artifactId>spring-ai-starter-model-oracle</artifactId>
+			<version>2.0.1</version>
+		</dependency>
+		<!-- ChatClient: the friendly way to send prompts -->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-client-chat</artifactId>
+			<version>2.0.1</version>
+		</dependency>
+		<!-- How the OCI library sends requests over the internet -->
+		<dependency>
+			<groupId>com.oracle.oci.sdk</groupId>
+			<artifactId>oci-java-sdk-common-httpclient-jersey3</artifactId>
+			<version>3.89.1</version>
+		</dependency>
 
 	</dependencies>
 

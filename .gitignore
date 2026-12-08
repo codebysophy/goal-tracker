@@ -43,3 +43,6 @@ src/main/resources/application-oracle.yaml
 
 ### Oracle wallet (database credentials) ###
 src/main/resources/Wallet_goals/
+
+### Local settings (OCI compartment, later the DB password) ###
+local.properties

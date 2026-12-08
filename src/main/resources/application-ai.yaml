@@ -1,0 +1,19 @@
+spring:
+  config:
+    import: optional:file:local.properties
+  ai:
+    model:
+      chat: oci-genai
+      embedding: oci-genai
+    oci:
+      genai:
+        authentication-type: FILE
+        profile: DEFAULT
+        region: us-chicago-1
+        chat:
+          compartment-id: ${OCI_COMPARTMENT_ID}
+          model: cohere.command-a-03-2025
+          max-tokens: 1000
+        embedding:
+          compartment-id: ${OCI_COMPARTMENT_ID}
+          model: cohere.embed-v4.0
