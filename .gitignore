@@ -37,3 +37,9 @@ CLAUDE.md
 
 ### H2 database files ###
 data/
+
+### Local Oracle profile (holds the database password) ###
+src/main/resources/application-oracle.yaml
+
+### Oracle wallet (database credentials) ###
+src/main/resources/Wallet_goals/
