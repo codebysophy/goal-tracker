@@ -22,6 +22,42 @@ cd goal-tracker
 
 The app starts on `http://localhost:8080`.
 
+## Connecting to Oracle (Day 9)
+
+Without any setup, the app saves goals to a local H2 database file. To use your own Oracle Autonomous Database instead, you need two things that are **not** in this repo, because they hold your credentials:
+
+- **Your database wallet**, unzipped to `~/wallets/goals` (outside the project, so it can never be committed).
+- **`src/main/resources/application-oracle.yaml`**, with your database's URL, user and password. It's in `.gitignore`, so your password stays on your machine.
+
+Then start the app with the `oracle` profile:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=oracle
+```
+
+Full setup, step by step: [Day 9](https://codebysophy.github.io/techmas-2026/day/9-connect-a-real-database/).
+
+## Turning on AI (Day 13)
+
+Without any setup, AI is switched off and `/api/ai/*` answers `503`. To turn it on you need two things that are **not** in this repo:
+
+- **An OCI API key** in `~/.oci/config` (outside the project, so it can never be committed).
+- **`local.properties`** in the project folder, next to `pom.xml`, with your compartment's OCID:
+
+  ```
+  OCI_COMPARTMENT_ID=ocid1.compartment.oc1..your-ocid
+  ```
+
+  It's in `.gitignore`, so it stays on your machine.
+
+Then start the app with the `ai` profile (add `oracle` too if you set it up: `oracle,ai`):
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=ai
+```
+
+Full setup, step by step: [Day 13](https://codebysophy.github.io/techmas-2026/day/13-java-oci-generative-ai/).
+
 ## Try it
 
 ```bash
