@@ -17,3 +17,21 @@ spring:
         embedding:
           compartment-id: ${OCI_COMPARTMENT_ID}
           model: cohere.embed-v4.0
+          dimensions: 1024
+
+---
+# Search needs BOTH profiles: ai for the embeddings, oracle to store them.
+# This part only applies when the oracle profile is on too.
+spring:
+  config:
+    activate:
+      on-profile: oracle
+  ai:
+    vectorstore:
+      type: oracle
+      oracle:
+        table-name: CHECK_IN_VECTORS
+        dimensions: 1024
+        distance-type: COSINE
+        index-type: NONE
+        initialize-schema: true

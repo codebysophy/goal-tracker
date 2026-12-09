@@ -1,6 +1,7 @@
 package com.techmas.goal_tracker.goal;
 
 import com.techmas.goal_tracker.checkin.CheckInRepository;
+import com.techmas.goal_tracker.checkin.CheckInSearch;
 import com.techmas.goal_tracker.milestone.MilestoneRepository;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -25,13 +26,16 @@ public class GoalController {
     private final GoalRepository goals;
     private final CheckInRepository checkIns;
     private final MilestoneRepository milestones;
+    private final CheckInSearch search;
 
     // We never write "new GoalRepository()". Spring creates the repositories
     // and passes them in here when it creates this controller.
-    public GoalController(GoalRepository goals, CheckInRepository checkIns, MilestoneRepository milestones) {
+    public GoalController(GoalRepository goals, CheckInRepository checkIns, MilestoneRepository milestones,
+                          CheckInSearch search) {
         this.goals = goals;
         this.checkIns = checkIns;
         this.milestones = milestones;
+        this.search = search;
     }
 
     // GET /api/goals → every goal, oldest first. The database does the sorting now.
@@ -67,6 +71,7 @@ public class GoalController {
         Goal goal = get(id);            // reuses the method above, 404 included
         checkIns.deleteByGoal(goal);    // first the check-ins that point at the goal
         milestones.deleteByGoal(goal);  // and the milestones that point at it
+        search.removeGoal(goal);        // and its notes in the vector store
         goals.delete(goal);             // then the goal itself
     }
 

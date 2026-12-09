@@ -14,6 +14,8 @@ spring:
     model:
       chat: none
       embedding: none
+    vectorstore:
+      type: none
 
 logging:
   level:
