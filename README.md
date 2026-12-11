@@ -43,6 +43,8 @@ Then start the app with the `oracle` profile:
 
 Full setup, step by step: [Day 9](https://codebysophy.github.io/techmas-2026/day/9-connect-a-real-database/).
 
+**Looking at an older tag?** Tags `day-09` to `day-18` keep the password inside `application-oracle.yaml`, and leave that file out of the repo. The commit "Keep the database password in local.properties, not in the Oracle profile" moved it to `local.properties`.
+
 ## Turning on AI (Day 13)
 
 Without any setup, AI is switched off and `/api/ai/*` answers `503`. To turn it on you need two things that are **not** in this repo:
