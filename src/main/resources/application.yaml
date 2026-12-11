@@ -17,6 +17,12 @@ spring:
     vectorstore:
       type: none
 
+server:
+  servlet:
+    session:
+      # Keep the session id in a cookie only, never in the address (;jsessionid=...)
+      tracking-modes: cookie
+
 logging:
   level:
     web: debug
