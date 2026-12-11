@@ -38,11 +38,8 @@ CLAUDE.md
 ### H2 database files ###
 data/
 
-### Local Oracle profile (holds the database password) ###
-src/main/resources/application-oracle.yaml
+### Local settings: passwords and IDs, never commit them ###
+local.properties
 
 ### Oracle wallet (database credentials) ###
 src/main/resources/Wallet_goals/
-
-### Local settings (OCI compartment, later the DB password) ###
-local.properties

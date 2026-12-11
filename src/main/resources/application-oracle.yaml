@@ -1,0 +1,10 @@
+spring:
+  config:
+    import: optional:file:local.properties
+  datasource:
+    url: jdbc:oracle:thin:@goals_low?TNS_ADMIN=${user.home}/wallets/goals
+    username: LOCAL_DEV
+    password: ${DB_PASSWORD}
+  h2:
+    console:
+      enabled: false

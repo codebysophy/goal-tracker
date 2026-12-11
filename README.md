@@ -27,7 +27,13 @@ The app starts on `http://localhost:8080`.
 Without any setup, the app saves goals to a local H2 database file. To use your own Oracle Autonomous Database instead, you need two things that are **not** in this repo, because they hold your credentials:
 
 - **Your database wallet**, unzipped to `~/wallets/goals` (outside the project, so it can never be committed).
-- **`src/main/resources/application-oracle.yaml`**, with your database's URL, user and password. It's in `.gitignore`, so your password stays on your machine.
+- **`local.properties`** in the project folder, next to `pom.xml`, with the password you gave `local_dev`:
+
+  ```
+  DB_PASSWORD=your-local_dev-password
+  ```
+
+  It's in `.gitignore`, so your password stays on your machine. `src/main/resources/application-oracle.yaml` is in the repo, and reads the password from there. If your wallet isn't in `~/wallets/goals`, change the folder after `TNS_ADMIN=` in that file.
 
 Then start the app with the `oracle` profile:
 
@@ -42,7 +48,7 @@ Full setup, step by step: [Day 9](https://codebysophy.github.io/techmas-2026/day
 Without any setup, AI is switched off and `/api/ai/*` answers `503`. To turn it on you need two things that are **not** in this repo:
 
 - **An OCI API key** in `~/.oci/config` (outside the project, so it can never be committed).
-- **`local.properties`** in the project folder, next to `pom.xml`, with your compartment's OCID:
+- **`local.properties`** in the project folder, next to `pom.xml` (the same file as for Oracle, if you set that up), with your compartment's OCID:
 
   ```
   OCI_COMPARTMENT_ID=ocid1.compartment.oc1..your-ocid
