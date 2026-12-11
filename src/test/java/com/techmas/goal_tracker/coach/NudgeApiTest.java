@@ -3,6 +3,7 @@ package com.techmas.goal_tracker.coach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.messages.AssistantMessage;
+import org.springframework.ai.chat.metadata.ChatGenerationMetadata;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
@@ -36,7 +37,8 @@ class NudgeApiTest {
         @Override
         public ChatResponse call(Prompt prompt) {
             lastPrompt = prompt;
-            return new ChatResponse(List.of(new Generation(new AssistantMessage("Keep going!"))));
+            return new ChatResponse(List.of(new Generation(new AssistantMessage("Keep going!"),
+                    ChatGenerationMetadata.builder().finishReason("COMPLETE").build())));
         }
 
         String system() { return lastPrompt.getSystemMessage().getText(); }
