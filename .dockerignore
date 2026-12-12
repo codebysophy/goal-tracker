@@ -1,0 +1,13 @@
+# Secrets: never inside an image
+local.properties
+.env
+*.pem
+src/main/resources/Wallet_goals/
+
+# Built or local files Docker doesn't need
+target/
+data/
+.git/
+.idea/
+.vscode/
+.DS_Store
